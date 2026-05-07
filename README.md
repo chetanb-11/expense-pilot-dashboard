@@ -1,9 +1,6 @@
 # ExpensePilot Dashboard UI
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
-
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/chetanb-11s-projects/v0-expense-pilot-dashboard-ui)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/TJ5NH7iVffN)
 
 ## 📋 Overview
 
@@ -211,13 +208,6 @@ Your project is live at:
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🔄 How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository from [v0.app](https://v0.app)
-4. Vercel deploys the latest version from this repository
 
 ## 📞 Support
 
