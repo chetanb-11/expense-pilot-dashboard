@@ -165,7 +165,7 @@ export function TransactionsList() {
     try {
       setIsDeleting(id)
       const token = authService.getToken()
-      const response = await fetch(`${API_URL}/api/expenses/${id}`, {
+      const response = await fetch(`${API_URL}/api/expense/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -215,7 +215,7 @@ export function TransactionsList() {
       }
 
       const token = authService.getToken()
-      const response = await fetch(`${API_URL}/api/expenses/${editingTransaction.id}`, {
+      const response = await fetch(`${API_URL}/api/expense/${editingTransaction.id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

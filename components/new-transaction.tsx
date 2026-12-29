@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -28,6 +28,7 @@ export default function NewTransaction() {
   const [date, setDate] = useState("")
   const [description, setDescription] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const pendingRequest = useRef<{ body: string; key: string } | null>(null)
 
   const expenseCategories = [
     "Food & Dining",
@@ -63,22 +64,29 @@ export default function NewTransaction() {
       description,
     }
 
+    // Same details = a retry, so reuse the key. Changed details = a new key.
+    const body = JSON.stringify(transactionData)
+    if (pendingRequest.current?.body !== body) {
+      pendingRequest.current = { body, key: crypto.randomUUID() }
+    }
+
     try {
       const token = authService.getToken()
-      console.log('Token used for Authorization:', token)
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/expense`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
+          "Idempotency-Key": pendingRequest.current.key,
         },
-        body: JSON.stringify(transactionData),
+        body,
       })
       console.log('Add expense response status:', response.status)
       let responseBody = null
       try { responseBody = await response.json() } catch {}
       console.log('Add expense response body:', responseBody)
       if (response.ok) {
+        pendingRequest.current = null
         setAmount("")
         setCategory("")
         setDate("")
